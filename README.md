@@ -20,4 +20,12 @@
 
 [项目架构与源码](https://github.com/fofarup/bao-arm-voice-control) · [完整实机演示（2 分 37 秒）](https://github.com/fofarup/bao-arm-voice-control/releases/download/showcase-v1/bao-arm-demo.mp4)
 
+## FoodCam｜ESP32-S3 食物识别
+
+<a href="https://github.com/fofarup/foodcam-esp32#安卓实机界面"><img src="https://raw.githubusercontent.com/fofarup/foodcam-esp32/main/media/android-report-screens.png" alt="FoodCam 安卓实机界面，包含识别结果、历史记录和设备连接" width="620"></a>
+
+用 OV3660 采图，ESP32-S3 经手机热点调用 DeepSeek 识别六类主食。安卓 APP 显示实时画面，通过蓝牙触发拍照、接收结果并保存识别记录。
+
+[项目架构与两端源码](https://github.com/fofarup/foodcam-esp32) · [实机界面](https://github.com/fofarup/foodcam-esp32#安卓实机界面)
+
 <!-- 后续项目在这里增加二级标题、项目照片、三行简介和仓库链接。 -->
