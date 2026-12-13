@@ -28,4 +28,14 @@
 
 [项目架构与两端源码](https://github.com/fofarup/foodcam-esp32) · [实机界面](https://github.com/fofarup/foodcam-esp32#安卓实机界面)
 
+## 嵌入式驱动小项目
+
+### FM33LC04X 双路温度采集
+
+<a href="https://github.com/fofarup/fm33lc04x-dual-temperature#历史串口记录"><img src="https://raw.githubusercontent.com/fofarup/fm33lc04x-dual-temperature/main/media/dual-channel-serial.jpg" alt="两路 T117Z 的历史串口读数" width="440"></a>
+
+复旦微 FM33LC04X 用两路软件 I²C 分别读取同地址的 T117Z，校验 CRC 后通过串口输出两组温度。
+
+[源码、接线示意和串口记录](https://github.com/fofarup/fm33lc04x-dual-temperature)
+
 <!-- 后续项目在这里增加二级标题、项目照片、三行简介和仓库链接。 -->
