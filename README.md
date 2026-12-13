@@ -12,4 +12,12 @@
 
 [2025 年 8 月参赛版完整演示（1 分 48 秒）](https://github.com/fofarup/robotics-portfolio/releases/download/demo-v1/logistics-robot.mp4)
 
+## Bao Arm｜语音控制六轴机械臂
+
+<a href="https://github.com/fofarup/bao-arm-voice-control"><img src="https://raw.githubusercontent.com/fofarup/bao-arm-voice-control/main/media/bao-arm-assembly.jpg" alt="Bao Arm 六轴机械臂实拍" width="260"></a>
+
+在 Jyker-Arm 的机械结构上实现语音和文字控制。用 DeepSeek 把「握个手」「跳个舞」等口语指令转成动作序列，再由程序校验并通过串口控制。上位机包含关节角反馈、3D 视图和末端定位，另有 MATLAB D-H 建模脚本。
+
+[项目架构与源码](https://github.com/fofarup/bao-arm-voice-control) · [完整实机演示（2 分 37 秒）](https://github.com/fofarup/bao-arm-voice-control/releases/download/showcase-v1/bao-arm-demo.mp4)
+
 <!-- 后续项目在这里增加二级标题、项目照片、三行简介和仓库链接。 -->
