@@ -28,6 +28,14 @@
 
 [项目架构与两端源码](https://github.com/fofarup/foodcam-esp32) · [实机界面](https://github.com/fofarup/foodcam-esp32#安卓实机界面)
 
+## 基于 STM32 的物联网智能窗
+
+<a href="https://github.com/fofarup/stm32-iot-smart-window"><img src="https://raw.githubusercontent.com/fofarup/stm32-iot-smart-window/main/media/demo.jpg" alt="智能窗样机与平板界面" width="620"></a>
+
+大一期间完成的智能家居样机。STM32 采集环境数据，ESP8266 接入阿里云，支持远程监测以及窗户和照明控制。
+
+[项目介绍](https://github.com/fofarup/stm32-iot-smart-window) · [实机视频](https://github.com/fofarup/stm32-iot-smart-window/releases/tag/demo-v1)
+
 ## 嵌入式驱动小项目
 
 ### FM33LC04X 双路温度采集
