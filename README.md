@@ -36,6 +36,14 @@
 
 [项目介绍](https://github.com/fofarup/stm32-iot-smart-window) · [实机视频](https://github.com/fofarup/stm32-iot-smart-window/releases/tag/demo-v1)
 
+## STM32 智能语音密码锁
+
+<a href="https://github.com/fofarup/stm32-voice-lock"><img src="https://raw.githubusercontent.com/fofarup/stm32-voice-lock/main/media/test-22.jpg" alt="语音密码锁样机" width="480"></a>
+
+独立设计 STM32F103C8T6 控制板，集成稳压、矩阵键盘、蜂鸣器与语音模块接口，接入 OLED 和舵机完成样机联调。
+
+[项目说明、PCB 与实物照片](https://github.com/fofarup/stm32-voice-lock)
+
 ## 嵌入式驱动小项目
 
 ### FM33LC04X 双路温度采集
