@@ -52,6 +52,14 @@
 
 [电路说明和手焊实物](https://github.com/fofarup/pov-led-rotor)
 
+## 睿抗 2026 智慧养老机器人
+
+<a href="https://github.com/fofarup/raicom-2026-voice-dispatch"><img src="https://raw.githubusercontent.com/fofarup/raicom-2026-voice-dispatch/main/media/competition.png" alt="睿抗赛事现场" width="400"></a>
+
+负责语音交互和 ROS 2 任务调度，串联离线 ASR、DeepSeek 意图提取、机器人任务分发和 TTS 状态反馈。
+
+[个人贡献、系统架构和赛场照片](https://github.com/fofarup/raicom-2026-voice-dispatch)
+
 ## 嵌入式驱动小项目
 
 ### FM33LC04X 双路温度采集
