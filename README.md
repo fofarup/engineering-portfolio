@@ -44,6 +44,14 @@
 
 [项目说明、PCB 与实物照片](https://github.com/fofarup/stm32-voice-lock)
 
+## STM32 旋转式 POV LED 显示板
+
+<a href="https://github.com/fofarup/pov-led-rotor"><img src="https://raw.githubusercontent.com/fofarup/pov-led-rotor/main/media/pcb-render.jpg" alt="POV 显示板渲染" width="620"></a>
+
+完成原理图、PCB 和手工焊接。旋转板集成 LED 移位与锁存驱动、位置检测和无线供电接收电路。
+
+[电路说明和手焊实物](https://github.com/fofarup/pov-led-rotor)
+
 ## 嵌入式驱动小项目
 
 ### FM33LC04X 双路温度采集
