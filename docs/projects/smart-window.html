@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f6ee">
+<title>物联网智能窗 · 钟新彪</title>
+<meta name="description" content="大一做这间小屋时，我想弄明白两件事。窗外的风和雨怎样变成屏幕上的曲线，屏幕上的一次点击又怎样让实物动起来？">
+<link rel="canonical" href="https://fofarup.github.io/engineering-portfolio/projects/smart-window.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="物联网智能窗 · 钟新彪">
+<meta property="og:description" content="大一做这间小屋时，我想弄明白两件事。窗外的风和雨怎样变成屏幕上的曲线，屏幕上的一次点击又怎样让实物动起来？">
+<meta property="og:url" content="https://fofarup.github.io/engineering-portfolio/projects/smart-window.html">
+<meta property="og:image" content="https://fofarup.github.io/engineering-portfolio/media/window-cover.webp">
+<link rel="icon" type="image/png" href="../art/favicon.png">
+<link rel="preload" href="../fonts/brush.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('folio-theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
+<link rel="stylesheet" href="../style.css">
+<script defer src="../site.js"></script>
+</head>
+<body class="inside" id="home">
+<a href="#content" class="skip">跳到正文</a>
+<header class="site-header" id="header">
+  <div class="wrap header-row">
+    <a class="brand" href="../index.html" aria-label="钟新彪 · 工程作品集首页"><img src="../art/seal.png" alt="" width="40" height="40">工程作品集</a>
+    <nav id="nav" class="nav" aria-label="主导航"><a href="../index.html#home" data-section="home">首页</a><a href="../index.html#works" data-section="works" aria-current="location">作品集</a><a href="../index.html#notes" data-section="notes">调试手记</a><a href="../index.html#about" data-section="about">关于我</a></nav>
+    <div class="tools">
+      <a class="git" href="https://github.com/fofarup" aria-label="GitHub（新窗口）" rel="noopener noreferrer" target="_blank"><svg class="icon ico-github" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.59.11.8-.25.8-.57v-2.2c-3.3.71-4-1.4-4-1.4-.53-1.37-1.3-1.73-1.3-1.73-1.07-.74.09-.72.09-.72 1.18.08 1.8 1.2 1.8 1.2 1.05 1.82 2.76 1.3 3.44.99.1-.78.41-1.3.76-1.6-2.62-.3-5.39-1.32-5.39-5.8 0-1.29.47-2.34 1.21-3.16-.12-.3-.52-1.5.12-3.1 0 0 .99-.31 3.24 1.2a11.35 11.35 0 0 1 5.9 0c2.25-1.51 3.23-1.2 3.23-1.2.65 1.6.25 2.8.12 3.1.76.82 1.22 1.87 1.22 3.16 0 4.49-2.77 5.49-5.4 5.78.42.37.8 1.08.8 2.19v3.29c0 .32.21.69.81.57A11.7 11.7 0 0 0 12 .6Z"/></svg><span>GitHub</span><svg class="icon ico-external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 18.5l13-13M6 5.5h12.5V18"/></svg></a>
+      <button class="icon-button theme js-only" aria-label="切换夜景" title="切换夜景" type="button"><svg class="icon ico-moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.4 3.3a9 9 0 1 0 11.1 11.2Z"/><path d="m16 3 .5 2.6L19 6l-2.5.5L16 9l-.5-2.5L13 6l2.5-.4L16 3Z" fill="currentColor" stroke-width=".7"/></svg><svg class="icon ico-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg></button>
+      <button class="icon-button menu js-only" aria-label="展开导航" aria-controls="nav" aria-expanded="false" type="button"><svg class="icon ico-menu" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 16h18"/></svg><svg class="icon ico-close" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    </div>
+  </div>
+</header>
+ <main id="content" class="wrap detail">
+  <div class="path"><a href="../index.html#p-window"><svg class="icon ico-previous" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>返回作品集</a><span>05 / 08</span></div>
+  <section class="case-hero" aria-labelledby="case-title">
+    <div>
+      <div class="small-label">大一 · 智能家居样机</div>
+      <h1 id="case-title">物联网智能窗</h1>
+      <p class="role">我负责传感器接入、云端通信与样机联调</p>
+      <p class="lead">大一做这间小屋时，我想弄明白两件事。窗外的风和雨怎样变成屏幕上的曲线，屏幕上的一次点击又怎样让实物动起来？</p>
+      <p class="tech"><span>STM32F103</span><span>ESP8266</span><span>阿里云 IoT</span><span>传感器</span></p>
+      <div class="actions"><a class="primary" href="https://github.com/fofarup/stm32-iot-smart-window" target="_blank" rel="noopener noreferrer">项目仓库<svg class="icon ico-external" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 18.5l13-13M6 5.5h12.5V18"/></svg></a><a class="watch" data-play="window" href="../media/window-demo.mp4" aria-haspopup="dialog"><span><svg class="icon ico-play" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.9a.65.65 0 0 1 1-.55l12 7.1a.65.65 0 0 1 0 1.1L8 19.65a.65.65 0 0 1-1-.55z" stroke="none" fill="currentColor"/></svg></span>实机演示</a></div>
+    </div>
+    <img class="case-cover" src="../media/window-cover.webp" width="1200" height="744" alt="物联网智能窗封面">
+  </section>
+
+  <div class="flow" aria-label="系统流程"><span>环境传感器</span><svg class="icon ico-next" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>STM32</span><svg class="icon ico-next" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>ESP8266</span><svg class="icon ico-next" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>阿里云 IoT</span><svg class="icon ico-next" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>平板交互</span></div>
+  <div class="case-story">
+    <div class="story">
+      <h2>我的工作</h2>
+      <div class="contribution"><h3><span>01</span>把室内外环境装进一间小屋</h3><p>我用 STM32F103C8T6 读取 DHT11 的温湿度、雨滴模块的信号和 MQ-2 的可燃气体响应，再接入光敏电阻和杯式风速传感器。传感器分布在屋内、窗边和屋顶，方便分别观察环境变化。</p></div><div class="contribution"><h3><span>02</span>从本地读数到远程曲线</h3><p>我通过 ESP8266 把采集结果上传到阿里云物联网平台。平板界面把温度、湿度、光照、雨滴、风速和气体响应放在一起，既能看当前值，也能查看一段时间内的变化。</p></div><div class="contribution"><h3><span>03</span>让控制指令走回硬件</h3><p>我把云端的窗户和照明开关接回主控程序，由 STM32 控制舵机与 LED 灯。演示时，一边可以在平板上看读数，另一边能直接看到窗户和灯光响应操作。</p></div>
+    </div>
+    <aside class="margin-note"><div class="small-label"><svg class="icon ico-bookmark" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12V21l-6-4-6 4z"/></svg>项目手记</div><p>这个项目让我第一次把数据上报和指令下发放在同一件作品里。屏幕上的曲线能说明采集和通信在工作，窗户真正打开，才能说明指令也走完了回程。</p></aside>
+  </div>
+
+  <section class="archive">
+   <div class="sectitle"><h2>项目留影</h2><span lang="en">Gallery</span></div>
+   <div class="gallery "><figure>
+    <a data-photo="0" href="../media/window-demo.webp" aria-label="放大查看小屋与平板控制界面"><img src="../media/window-demo.webp" loading="lazy" alt="小屋与平板控制界面"><svg class="icon ico-zoom" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5"/></svg></a>
+    <figcaption>小屋与平板控制界面</figcaption></figure><figure>
+    <a data-photo="1" href="../media/window-model.webp" aria-label="放大查看三维结构设计"><img src="../media/window-model.webp" loading="lazy" alt="三维结构设计"><svg class="icon ico-zoom" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5"/></svg></a>
+    <figcaption>三维结构设计</figcaption></figure><figure>
+    <a data-photo="2" href="../media/window-prototype.webp" aria-label="放大查看木制样机与本地显示"><img src="../media/window-prototype.webp" loading="lazy" alt="木制样机与本地显示"><svg class="icon ico-zoom" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5"/></svg></a>
+    <figcaption>木制样机与本地显示</figcaption></figure><figure>
+    <a data-photo="3" href="../media/window-weather.webp" aria-label="放大查看屋顶的风速与雨滴模块"><img src="../media/window-weather.webp" loading="lazy" alt="屋顶的风速与雨滴模块"><svg class="icon ico-zoom" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5"/></svg></a>
+    <figcaption>屋顶的风速与雨滴模块</figcaption></figure><figure>
+    <a data-photo="4" href="../media/window-servo.webp" aria-label="放大查看带动窗户的舵机"><img src="../media/window-servo.webp" loading="lazy" alt="带动窗户的舵机"><svg class="icon ico-zoom" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5"/></svg></a>
+    <figcaption>带动窗户的舵机</figcaption></figure><figure>
+    <a data-photo="5" href="../media/window-dashboard.webp" aria-label="放大查看六项环境读数与云端开关"><img src="../media/window-dashboard.webp" loading="lazy" alt="六项环境读数与云端开关"><svg class="icon ico-zoom" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5"/></svg></a>
+    <figcaption>六项环境读数与云端开关</figcaption></figure><figure>
+    <a data-photo="6" href="../media/window-show.webp" aria-label="放大查看实机演示 · 观察传感器响应"><img src="../media/window-show.webp" loading="lazy" alt="实机演示 · 观察传感器响应"><svg class="icon ico-zoom" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5"/></svg></a>
+    <figcaption>实机演示 · 观察传感器响应</figcaption></figure></div>
+  </section>
+  <section class="proof"><h2>项目资料</h2><p>项目曾用于申报国家级大学生创新创业训练计划。这里保留三维模型图、样机照片、控制界面与演示视频。原始固件暂未找回，界面读数来自当时的演示。</p>
+    <div class="link-list"><a class="text-link" href="https://github.com/fofarup/stm32-iot-smart-window" target="_blank" rel="noopener noreferrer">GitHub 仓库<svg class="icon ico-external" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 18.5l13-13M6 5.5h12.5V18"/></svg></a></div>
+  </section>
+  <div class="case-bottom"><a href="../index.html#works"><svg class="icon ico-grid" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg>全部作品</a><a href="pov-led.html"><small>下一件作品</small>POV 旋转显示板 <svg class="icon ico-next" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+ </main><footer class="foot"><div class="wrap foot-in">
+   <div><img loading="lazy" width="30" height="30" alt="" src="../art/seal.png"><span>钟新彪</span><i></i><span class="foot-en">ZHONG XINBIAO</span></div>
+   <div><a href="https://github.com/fofarup/engineering-portfolio" target="_blank" rel="noopener noreferrer">网站源码 <svg class="icon ico-external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 18.5l13-13M6 5.5h12.5V18"/></svg></a><a href="#home">回到顶部 <svg class="icon ico-up" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5V3M5 10l7-7 7 7"/></svg></a></div>
+ </div></footer>
+ <dialog id="films" class="modal film-modal" aria-labelledby="film-heading">
+  <div class="film-bar"><h2 id="film-heading">实机演示</h2>
+    <button class="icon-button dismiss" type="button" aria-label="关闭视频" autofocus><svg class="icon ico-close" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+
+  <div id="film-window" class="clip" hidden>
+      <video playsinline controls preload="none" aria-label="物联网智能窗实机视频" data-poster="../media/window-demo.webp" data-src="../media/window-demo.mp4"></video>
+      <div class="film-info"><p>小屋实物与平板联动演示 · 01:51</p><span><a class="text-link" href="https://github.com/fofarup/stm32-iot-smart-window/releases/download/demo-v1/smart-window-demo.mp4" target="_blank" rel="noopener noreferrer">原片下载<svg class="icon ico-external" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 18.5l13-13M6 5.5h12.5V18"/></svg></a></span></div>
+      <div class="chapters" aria-label="跳转至演示片段"><button type="button" data-seek="0"><b>00:00</b> 样机和界面</button><button type="button" data-seek="17"><b>00:17</b> 传感器演示</button><button type="button" data-seek="74"><b>01:14</b> 灯光与控制</button><button type="button" data-seek="90"><b>01:30</b> 本地读数与平板</button></div>
+      <p class="play-error" hidden>当前浏览器未能播放。<a href="../media/window-demo.mp4" download>下载网页播放版</a></p>
+     </div>
+ </dialog>
+ <dialog id="photos" class="modal photo-modal" aria-label="项目图片浏览">
+ <div class="photo-controls">
+   <span class="photo-number"></span>
+   <button class="icon-button dismiss" aria-label="关闭图片" autofocus><svg class="icon ico-close" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+ </div>
+ <div class="photo-stage">
+   <button class="icon-button prev" type="button" aria-label="上一张"><svg class="icon ico-previous" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+   <img class="photo-large" alt="">
+   <button class="icon-button next" type="button" aria-label="下一张"><svg class="icon ico-next" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+ </div>
+ <p class="photo-caption" aria-live="polite"></p></dialog>
+</body>
+</html>

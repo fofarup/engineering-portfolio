@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f6ee">
+<title>双路温度采集 · 钟新彪</title>
+<meta name="description" content="两枚 T117Z 的地址都是 0x40。怎么让一颗单片机分清两路温度？我在复旦微 FM33LC04X 上用两组 GPIO 分别实现了软件 I²C。">
+<link rel="canonical" href="https://fofarup.github.io/engineering-portfolio/projects/temperature.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="双路温度采集 · 钟新彪">
+<meta property="og:description" content="两枚 T117Z 的地址都是 0x40。怎么让一颗单片机分清两路温度？我在复旦微 FM33LC04X 上用两组 GPIO 分别实现了软件 I²C。">
+<meta property="og:url" content="https://fofarup.github.io/engineering-portfolio/projects/temperature.html">
+<meta property="og:image" content="https://fofarup.github.io/engineering-portfolio/media/temp-cover.webp">
+<link rel="icon" type="image/png" href="../art/favicon.png">
+<link rel="preload" href="../fonts/brush.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('folio-theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
+<link rel="stylesheet" href="../style.css">
+<script defer src="../site.js"></script>
+</head>
+<body class="inside" id="home">
+<a href="#content" class="skip">跳到正文</a>
+<header class="site-header" id="header">
+  <div class="wrap header-row">
+    <a class="brand" href="../index.html" aria-label="钟新彪 · 工程作品集首页"><img src="../art/seal.png" alt="" width="40" height="40">工程作品集</a>
+    <nav id="nav" class="nav" aria-label="主导航"><a href="../index.html#home" data-section="home">首页</a><a href="../index.html#works" data-section="works" aria-current="location">作品集</a><a href="../index.html#notes" data-section="notes">调试手记</a><a href="../index.html#about" data-section="about">关于我</a></nav>
+    <div class="tools">
+      <a class="git" href="https://github.com/fofarup" aria-label="GitHub（新窗口）" rel="noopener noreferrer" target="_blank"><svg class="icon ico-github" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.59.11.8-.25.8-.57v-2.2c-3.3.71-4-1.4-4-1.4-.53-1.37-1.3-1.73-1.3-1.73-1.07-.74.09-.72.09-.72 1.18.08 1.8 1.2 1.8 1.2 1.05 1.82 2.76 1.3 3.44.99.1-.78.41-1.3.76-1.6-2.62-.3-5.39-1.32-5.39-5.8 0-1.29.47-2.34 1.21-3.16-.12-.3-.52-1.5.12-3.1 0 0 .99-.31 3.24 1.2a11.35 11.35 0 0 1 5.9 0c2.25-1.51 3.23-1.2 3.23-1.2.65 1.6.25 2.8.12 3.1.76.82 1.22 1.87 1.22 3.16 0 4.49-2.77 5.49-5.4 5.78.42.37.8 1.08.8 2.19v3.29c0 .32.21.69.81.57A11.7 11.7 0 0 0 12 .6Z"/></svg><span>GitHub</span><svg class="icon ico-external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 18.5l13-13M6 5.5h12.5V18"/></svg></a>
+      <button class="icon-button theme js-only" aria-label="切换夜景" title="切换夜景" type="button"><svg class="icon ico-moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.4 3.3a9 9 0 1 0 11.1 11.2Z"/><path d="m16 3 .5 2.6L19 6l-2.5.5L16 9l-.5-2.5L13 6l2.5-.4L16 3Z" fill="currentColor" stroke-width=".7"/></svg><svg class="icon ico-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg></button>
+      <button class="icon-button menu js-only" aria-label="展开导航" aria-controls="nav" aria-expanded="false" type="button"><svg class="icon ico-menu" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 16h18"/></svg><svg class="icon ico-close" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    </div>
+  </div>
+</header>
+ <main id="content" class="wrap detail">
+  <div class="path"><a href="../index.html#p-temp"><svg class="icon ico-previous" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>返回作品集</a><span>08 / 08</span></div>
+  <section class="case-hero" aria-labelledby="case-title">
+    <div>
+      <div class="small-label">国产 MCU · 器件驱动</div>
+      <h1 id="case-title">双路温度采集</h1>
+      <p class="role">我负责双路软件 I²C、数据校验与串口调试</p>
+      <p class="lead">两枚 T117Z 的地址都是 0x40。怎么让一颗单片机分清两路温度？我在复旦微 FM33LC04X 上用两组 GPIO 分别实现了软件 I²C。</p>
+      <p class="tech"><span>FM33LC04X</span><span>T117Z</span><span>I²C</span><span>CRC-8</span></p>
+      <div class="actions"><a class="primary" href="https://github.com/fofarup/fm33lc04x-dual-temperature" target="_blank" rel="noopener noreferrer">项目仓库<svg class="icon ico-external" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 18.5l13-13M6 5.5h12.5V18"/></svg></a></div>
+    </div>
+    <img class="case-cover" src="../media/temp-cover.webp" width="1200" height="744" alt="双路温度采集封面">
+  </section>
+
+  <div class="flow" aria-label="系统流程"><span>两枚 T117Z</span><svg class="icon ico-next" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>两路软件 I²C</span><svg class="icon ico-next" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>CRC-8 校验</span><svg class="icon ico-next" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>补码换算</span><svg class="icon ico-next" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>串口输出</span></div>
+  <div class="case-story">
+    <div class="story">
+      <h2>我的工作</h2>
+      <div class="contribution"><h3><span>01</span>用独立总线解决同地址问题</h3><p>第一路接 PA7 和 PA8，第二路接 PA9 和 PA10。两组引脚都用开漏模式和外部上拉，程序分别发起读写。这样可以保留传感器的固定地址，同时明确每次读数来自哪一路。</p></div><div class="contribution"><h3><span>02</span>校验通过后再换算温度</h3><p>我让主控依次触发单次测量，读回两个数据字节和一个 CRC 字节。程序先做 CRC-8 校验，再换算成摄氏度，经 UART0 输出两路数值，方便在串口助手里观察变化。</p></div><div class="contribution"><h3><span>03</span>用边界样本复核补码换算</h3><p>公开代码整理时，温度换算修正为先按有符号 16 位补码解释，再除以 256 并加 25。例如 0xFB00 代表 −1280，换算结果应为 20 °C。这个例子能直接检验低于 25 °C 时的符号处理。</p></div>
+    </div>
+    <aside class="margin-note"><div class="small-label"><svg class="icon ico-bookmark" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12V21l-6-4-6 4z"/></svg>项目手记</div><p>把两列串口数字画成线，变化立刻清楚了。第一路从 26.1 °C 一直升到 29.5 °C，第二路先升到 28.9 °C，再回落到 28.5 °C。第 16 组记录里，第一路开始超过第二路。</p></aside>
+  </div>
+
+  <section class="archive">
+   <div class="sectitle"><h2>项目留影</h2><span lang="en">Gallery</span></div>
+   <div class="gallery "><figure>
+    <a data-photo="0" href="../media/temp-cover.webp" aria-label="放大查看两路读数变化 · 横轴为样本序号，纵轴为摄氏度"><img src="../media/temp-cover.webp" loading="lazy" alt="两路读数变化 · 横轴为样本序号，纵轴为摄氏度"><svg class="icon ico-zoom" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5"/></svg></a>
+    <figcaption>两路读数变化 · 横轴为样本序号，纵轴为摄氏度</figcaption></figure><figure>
+    <a data-photo="1" href="../media/temp-dual-channel-serial.webp" aria-label="放大查看原始串口调试截图"><img src="../media/temp-dual-channel-serial.webp" loading="lazy" alt="原始串口调试截图"><svg class="icon ico-zoom" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5"/></svg></a>
+    <figcaption>原始串口调试截图</figcaption></figure></div>
+  </section>
+  <section class="proof"><h2>项目资料</h2><p>曲线根据历史串口截图的 20 组数据绘制，横轴为样本序号。公开版通过 Keil 构建和 8 组离线仿真，包含一次读取失败。补码修正后未重新上板测量。</p>
+    <div class="link-list"><a class="text-link" href="https://github.com/fofarup/fm33lc04x-dual-temperature" target="_blank" rel="noopener noreferrer">GitHub 仓库<svg class="icon ico-external" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 18.5l13-13M6 5.5h12.5V18"/></svg></a><a class="text-link" href="https://github.com/fofarup/fm33lc04x-dual-temperature/blob/main/Src/I2CTest.c" target="_blank" rel="noopener noreferrer">读取与校验<svg class="icon ico-external" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 18.5l13-13M6 5.5h12.5V18"/></svg></a><a class="text-link" href="https://github.com/fofarup/fm33lc04x-dual-temperature/blob/main/Src/main.c" target="_blank" rel="noopener noreferrer">采样主循环<svg class="icon ico-external" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 18.5l13-13M6 5.5h12.5V18"/></svg></a></div>
+  </section>
+  <div class="case-bottom"><a href="../index.html#works"><svg class="icon ico-grid" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg>全部作品</a><a href="logistics-robot.html"><small>下一件作品</small>工创赛物流搬运机器人 <svg class="icon ico-next" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+ </main><footer class="foot"><div class="wrap foot-in">
+   <div><img loading="lazy" width="30" height="30" alt="" src="../art/seal.png"><span>钟新彪</span><i></i><span class="foot-en">ZHONG XINBIAO</span></div>
+   <div><a href="https://github.com/fofarup/engineering-portfolio" target="_blank" rel="noopener noreferrer">网站源码 <svg class="icon ico-external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 18.5l13-13M6 5.5h12.5V18"/></svg></a><a href="#home">回到顶部 <svg class="icon ico-up" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5V3M5 10l7-7 7 7"/></svg></a></div>
+ </div></footer>
+
+ <dialog id="photos" class="modal photo-modal" aria-label="项目图片浏览">
+ <div class="photo-controls">
+   <span class="photo-number"></span>
+   <button class="icon-button dismiss" aria-label="关闭图片" autofocus><svg class="icon ico-close" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+ </div>
+ <div class="photo-stage">
+   <button class="icon-button prev" type="button" aria-label="上一张"><svg class="icon ico-previous" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+   <img class="photo-large" alt="">
+   <button class="icon-button next" type="button" aria-label="下一张"><svg class="icon ico-next" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+ </div>
+ <p class="photo-caption" aria-live="polite"></p></dialog>
+</body>
+</html>

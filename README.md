@@ -1,6 +1,15 @@
-# 工程作品集
+# 钟新彪 · 工程作品集
 
-这里收录我做过的嵌入式、机器人和软硬件联调项目。
+[**打开个人作品网站**](https://fofarup.github.io/engineering-portfolio/) · [作品索引](https://fofarup.github.io/engineering-portfolio/#works) · [交互式调试手记](https://fofarup.github.io/engineering-portfolio/#notes) · [关于我](https://fofarup.github.io/engineering-portfolio/#about)
+
+[![钟新彪的工程作品集 · 嵌入式开发、机器人控制与智能交互](docs/art/share.jpg)](https://fofarup.github.io/engineering-portfolio/)
+
+我喜欢把写下的代码变成看得见的动作。这里记录我调过的机器人、画过的电路板，以及在实机上遇到的问题和解决过程。
+
+| 赛事 | 团队成绩 | 我的工作 |
+| --- | --- | --- |
+| [2025 中国大学生工程实践与创新能力大赛](https://fofarup.github.io/engineering-portfolio/projects/logistics-robot.html) | **全国一等奖** | 麦克纳姆轮底盘调试、机械臂末端定位与整车联调 |
+| [2026 睿抗机器人开发者大赛](https://fofarup.github.io/engineering-portfolio/projects/raicom.html) | **全国二等奖** | 离线语音转写、指令解析、ROS 2 任务调度与语音反馈 |
 
 ## 工创赛物流搬运机器人
 
@@ -18,7 +27,7 @@
 
 在 Jyker-Arm 的机械结构上实现语音和文字控制。用 DeepSeek 把「握个手」「跳个舞」等口语指令转成动作序列，再由程序校验并通过串口控制。上位机包含关节角反馈、3D 视图和末端定位，另有 MATLAB D-H 建模脚本。
 
-[项目架构与源码](https://github.com/fofarup/bao-arm-voice-control) · [完整实机演示（2 分 37 秒）](https://github.com/fofarup/bao-arm-voice-control/releases/download/showcase-v1/bao-arm-demo.mp4)
+[项目架构与源码](https://github.com/fofarup/bao-arm-voice-control) · [实机演示与运动学建模（2 分 37 秒）](https://fofarup.github.io/engineering-portfolio/projects/bao-arm.html)
 
 ## FoodCam｜ESP32-S3 食物识别
 
@@ -56,9 +65,9 @@
 
 <a href="https://github.com/fofarup/raicom-2026-voice-dispatch"><img src="https://raw.githubusercontent.com/fofarup/raicom-2026-voice-dispatch/main/media/competition.png" alt="睿抗赛事现场" width="400"></a>
 
-负责语音交互和 ROS 2 任务调度，串联离线 ASR、DeepSeek 意图提取、机器人任务分发和 TTS 状态反馈。
+我用 SenseVoice 离线转写语音，优先在本地识别比赛指令，遇到含糊的交互或取物需求再交给 DeepSeek 辅助判断。ROS 2 节点负责分发任务，并通过 TTS 播报执行状态。
 
-[个人贡献、系统架构和赛场照片](https://github.com/fofarup/raicom-2026-voice-dispatch)
+[分工与赛场任务演示](https://fofarup.github.io/engineering-portfolio/projects/raicom.html) · [比赛工程 Raicon_code](https://github.com/fofarup/Raicon_code) · [真机调度源码](https://github.com/fofarup/Raicom2026-X2-Sim/blob/746859d54398cf29e4bafa1aaefd5bd4b7cdcde0/real_robot/app/real_voice_controller.py) · [早期归档与照片](https://github.com/fofarup/raicom-2026-voice-dispatch)
 
 ## 嵌入式驱动小项目
 
@@ -70,4 +79,6 @@
 
 [源码、接线示意和串口记录](https://github.com/fofarup/fm33lc04x-dual-temperature)
 
-<!-- 后续项目在这里增加二级标题、项目照片、三行简介和仓库链接。 -->
+---
+
+[网站源码与维护说明](SITE.md) · [项目清单](projects.mjs)
